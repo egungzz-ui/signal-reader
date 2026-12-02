@@ -68,6 +68,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .setup .fields { display: flex; flex-wrap: wrap; gap: 10px; align-items: end }
 .setup label { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); font-weight: 700 }
 .setup input, .setup select { border: 1px solid var(--line); background: var(--page); border-radius: 6px; padding: 7px 10px; font-size: 15px; color: var(--ink); font-weight: 300 }
+.tkey { border: 1px solid var(--line); background: var(--page); border-radius: 6px; padding: 7px 10px; font-size: 15px; color: var(--ink); width: 11em }
+.syncok { color: var(--good) } .syncwait { color: var(--muted) }
+.setup-msg { margin: 0 0 8px; padding: 8px 12px; border-radius: 6px; background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); font-weight: 700 }
 .setup input { width: 7em } .setup input#me-name { width: 9em }
 
 /* ---------- solve layout ---------- */
@@ -106,7 +109,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .pen[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700 }
 .pen.eraser i { background: repeating-linear-gradient(45deg, var(--line) 0 3px, transparent 3px 6px) }
 .pen-desc { font-size: 12.5px; color: var(--muted); margin: 0 }
-@media (max-width: 600px) { .pen-desc { display: none } .pen { padding: 3px 7px; font-size: 12.5px } .pens-wrap { padding: 6px 8px } }
+@media (max-width: 600px) { .pen-desc { display: none } .pens-wrap.cmp .pen-desc, .pen-desc.show { display: block } .pens { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px } .pens::-webkit-scrollbar { display: none } .pen { padding: 7px 10px; font-size: 13px; flex: none } .pens-wrap { padding: 6px 8px } }
 
 .passage { display: grid; gap: 14px; user-select: none; -webkit-user-select: none; touch-action: manipulation }
 .part { display: grid; gap: 2px }
@@ -132,8 +135,24 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 [data-cat=art] { background: var(--hl-cause) } [data-cat=comp] { background: var(--hl-myth) } [data-cat=lex] { background: var(--hl-concl) }
 [data-cat=clue] { background: none; box-shadow: inset 0 -2px 0 var(--clue), inset 0 2px 0 var(--clue) }
 .pen i[data-cat=clue] { box-shadow: inset 0 0 0 2px var(--clue) }
-.passage.gold-on .gd { box-shadow: inset 0 -3px 0 var(--accent) }
-.passage.gold-on .gd.core { box-shadow: inset 0 -3px 0 var(--accent), inset 0 3px 0 var(--accent) }
+:root { --s-myth: #d9741c; --s-def: #5f7396; --s-turn: #d6336c; --s-cause: #2b9a4b; --s-list: #2f74d0; --s-concl: #b08a00; --s-restate: #7c4ddb; --s-emph: #0f9c91 }
+[data-g=myth] { --sc: var(--s-myth); --hg: var(--hl-myth) } [data-g=def] { --sc: var(--s-def); --hg: var(--hl-def) } [data-g=turn] { --sc: var(--s-turn); --hg: var(--hl-turn) }
+[data-g=cause] { --sc: var(--s-cause); --hg: var(--hl-cause) } [data-g=list] { --sc: var(--s-list); --hg: var(--hl-list) } [data-g=concl] { --sc: var(--s-concl); --hg: var(--hl-concl) }
+[data-g=restate] { --sc: var(--s-restate); --hg: var(--hl-restate) } [data-g=emph] { --sc: var(--s-emph); --hg: var(--hl-emph) }
+[data-g=conj] { --sc: var(--s-turn); --hg: var(--hl-turn) } [data-g=demo] { --sc: var(--s-restate); --hg: var(--hl-restate) } [data-g=pron] { --sc: var(--s-list); --hg: var(--hl-list) }
+[data-g=art] { --sc: var(--s-cause); --hg: var(--hl-cause) } [data-g=comp] { --sc: var(--s-myth); --hg: var(--hl-myth) } [data-g=lex] { --sc: var(--s-concl); --hg: var(--hl-concl) }
+[data-g=clue] { --sc: var(--clue); --hg: transparent }
+.glab { display: none; font-size: 11px; font-weight: 700; color: #fff; background: var(--sc); border-radius: 4px; padding: 0 5px; margin: 0 4px 0 2px; vertical-align: 2px; white-space: nowrap; line-height: 1.55 }
+.passage.v-teacher .glab, .passage.v-both .glab { display: inline }
+.passage.v-teacher .w[data-cat], .passage.v-teacher .gap[data-cat] { background: none; box-shadow: none }
+.passage.v-teacher .w[data-g], .passage.v-teacher .gap[data-g] { background: var(--hg) }
+.passage.v-teacher .w.core[data-g], .passage.v-teacher .gap[data-g].core { box-shadow: inset 0 -2.5px 0 var(--sc) }
+.passage.v-teacher .w[data-g=clue], .passage.v-teacher .gap[data-g=clue] { box-shadow: inset 0 -2px 0 var(--clue), inset 0 2px 0 var(--clue) }
+.passage.v-both .w[data-g], .passage.v-both .gap[data-g] { box-shadow: inset 0 -3px 0 var(--sc) }
+.passage.v-both .w.core[data-g] { box-shadow: inset 0 -4px 0 var(--sc) }
+.passage { -webkit-touch-callout: none }
+.w.rs { outline: 2px dashed var(--ink); outline-offset: 1px }
+.pen.range[aria-pressed=true] { background: var(--ink); color: var(--page) }
 .trbtn { font-size: 11.5px; font-weight: 700; color: var(--accent); background: transparent; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 99px; padding: 1px 8px; margin-left: 4px; cursor: pointer; vertical-align: 2px; line-height: 1.6; white-space: nowrap }
 .trbtn[aria-expanded=true] { background: var(--accent); color: var(--accent-ink) }
 .tr { font-size: 14.5px; line-height: 1.7; color: var(--muted); background: var(--bg); border-left: 3px solid var(--accent); margin: 2px 0 6px; padding: 5px 12px; user-select: text; -webkit-user-select: text }
@@ -200,7 +219,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .state { font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px; flex: none }
 .state.hit { background: var(--good-bg); color: var(--good) } .state.part { background: var(--warn-bg) }
 .state.miss { background: var(--bad-bg); color: var(--bad) } .state.extra { background: var(--bg); color: var(--muted) }
-.sig .ph { font-weight: 700 }
+.sig .ph { font-weight: 700; padding: 0 3px; border-radius: 2px }
 .sig p { margin: 0; font-size: 14px }
 .sub { color: var(--muted); font-size: 13px }
 .score { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 0 }
@@ -259,10 +278,11 @@ details.coach summary { cursor: pointer; color: var(--accent); font-size: 12.5px
 
   <section class="setup" id="setup" hidden>
     <h2>처음 오셨나요? 학생 정보를 적어 주세요</h2>
+    <p class="setup-msg" id="setup-msg" hidden>제출하려면 학생 정보가 필요해요. 아래에 반·번호·이름을 적고 <b>저장하고 시작</b>을 누르면 바로 피드백이 나와요.</p>
     <ol class="howto">
       <li>형광펜으로 시그널을 칠하고, 답과 근거를 써서 제출해요.</li>
       <li>피드백을 읽고, <b>GPT 코치</b> 칸에서 질문을 복사해 ChatGPT에 물어봐요. 받은 답은 다시 붙여넣어 저장해요.</li>
-      <li>수업이 끝나면 <b>내 기록 → 파일로 내보내기</b>로 저장해 선생님께 제출해요.</li>
+      <li id="howto-submit">수업이 끝나면 <b>내 기록 → 파일로 내보내기</b>로 저장해 선생님께 제출해요.</li>
     </ol>
     <p class="small">기록 파일에 이 이름이 들어가요. 그룹은 선생님이 알려 준 대로 고르세요.</p>
     <form class="fields" id="setup-form">
@@ -370,7 +390,7 @@ let P = BYK[store.get("sr-item", "blank-01")] || ITEMS[0];
 if (P.t !== typeF) typeF = P.t;
 let S;
 let pen = null;
-function fresh() { return { marks: new Map(), dirs: new Map(), ans: P.qs.map(() => null), submitted: false, start: Date.now(), revealed: new Set(), gold: false, trOpen: new Set(), trSeen: new Set(), reason: "", logId: null } }
+function fresh() { return { marks: new Map(), dirs: new Map(), ans: P.qs.map(() => null), submitted: false, start: Date.now(), revealed: new Set(), gold: false, view: "mine", trOpen: new Set(), trSeen: new Set(), reason: "", logId: null } }
 
 // ---------- top bar ----------
 function renderMe() {
@@ -385,7 +405,10 @@ $("#setup-form").addEventListener("submit", e => {
   e.preventDefault();
   ME = { cls: $("#me-class").value.trim(), no: $("#me-no").value.trim(), name: $("#me-name").value.trim(), group: $("#me-group").value };
   store.set("sr-me", ME); showSetup(false); renderMe(); renderFeedbackIfAny();
+  $("#setup-msg").hidden = true;
+  if (pendingSubmit) { pendingSubmit = false; $("#submit").click() }
 });
+let pendingSubmit = false;
 $("#me-edit").addEventListener("click", () => showSetup($("#setup").hidden));
 $("#setup-skip").addEventListener("click", () => showSetup(false));
 
@@ -395,7 +418,7 @@ function setTab(id) {
     $("#view-" + v).hidden = v !== id;
   });
   if (id === "mine") renderMine();
-  if (id === "teacher") renderTeacher();
+  if (id === "teacher") { renderTeacher(); if (SR_API && store.get("sr-tkey", "") && !COLLECT.length && !serverBusy) loadServer() }
 }
 ["solve", "mine", "teacher"].forEach(v => $("#tab-" + v).addEventListener("click", () => setTab(v)));
 
@@ -427,15 +450,34 @@ function step(d) { const xs = ITEMS.filter(x => x.t === typeF); const i = xs.ind
 $("#prev-m").addEventListener("click", () => step(-1)); $("#next-m").addEventListener("click", () => step(1));
 
 // ---------- pens ----------
+let rangeMode = store.get("sr-range", false), rangeStart = null;
 function renderPens() {
+  const wrap = $("#pens").closest(".pens-wrap");
+  if (S.submitted) {
+    wrap.classList.add("cmp"); $("#pen-desc").classList.remove("show");
+    $("#pens").innerHTML = [["mine", "내 표시"], ["teacher", "선생님 표시"], ["both", "겹쳐 보기"]].map(([v, n]) =>
+      `<button type="button" class="pen" data-view="${v}" aria-pressed="${S.view === v}">${n}</button>`).join("");
+    $("#pen-desc").textContent = { mine: "내가 칠한 그대로예요. '선생님 표시'를 누르면 선생님이 잡은 시그널이 분류별 색으로 보여요.",
+      teacher: "선생님 시그널만 보여요. 색과 꼬리표 = 분류, ★ = 핵심, ＝/⇄ = 결.",
+      both: "배경색은 내 표시, 밑줄 색과 꼬리표는 선생님 분류예요. 색이 같으면 분류까지 맞힌 거예요." }[S.view];
+    return;
+  }
+  wrap.classList.remove("cmp");
   const cats = catsFor(P.t);
   if (!cats.some(c => c.id === pen) && pen !== "erase") pen = cats[0].id;
   $("#pens").innerHTML = cats.map(c => `<button type="button" class="pen" data-pen="${c.id}" aria-pressed="${pen === c.id}"><i data-cat="${c.id}"></i>${esc(c.name)}</button>`).join("")
-    + `<button type="button" class="pen eraser" data-pen="erase" aria-pressed="${pen === "erase"}"><i></i>지우개</button>`;
+    + `<button type="button" class="pen eraser" data-pen="erase" aria-pressed="${pen === "erase"}"><i></i>지우개</button>`
+    + `<button type="button" class="pen range" id="range-btn" aria-pressed="${rangeMode}">↔ 구간</button>`;
+  $("#pen-desc").classList.toggle("show", rangeMode || !store.get("sr-dragged", false));
+  if (rangeMode) { $("#pen-desc").textContent = rangeStart ? "끝 단어를 누르세요. 사이가 한 번에 칠해져요." : "구간 칠하기: 시작 단어를 누르고, 끝 단어를 누르세요. (다시 누르면 한 단어씩 칠하기)"; return }
   const c = cats.find(c => c.id === pen);
-  $("#pen-desc").textContent = c ? `${c.name}: ${c.desc}  ·  단어를 누르거나 끌어서 칠하세요. 칠한 곳을 다시 누르면 지워져요.` : "칠한 단어를 눌러 지우세요.";
+  $("#pen-desc").textContent = c ? `${c.name}: ${c.desc}  ·  톡 누르면 한 단어, 꾹 누른 채 끌면 여러 단어가 한 번에 칠해져요. 칠한 곳을 다시 누르면 지워져요.` : "칠한 단어를 눌러 지우세요.";
 }
-$("#pens").addEventListener("click", e => { const b = e.target.closest("[data-pen]"); if (b) { pen = b.dataset.pen; renderPens() } });
+$("#pens").addEventListener("click", e => {
+  const v = e.target.closest("[data-view]"); if (v) { S.view = v.dataset.view; renderPens(); paint(); return }
+  if (e.target.closest("#range-btn")) { rangeMode = !rangeMode; store.set("sr-range", rangeMode); rangeStart = null; renderPens(); paint(); return }
+  const b = e.target.closest("[data-pen]"); if (b) { pen = b.dataset.pen; rangeStart = null; renderPens(); paint() }
+});
 
 // ---------- sheet ----------
 function isGiven(pt) { return pt.n === "주어진 글" || pt.n === "주어진 문장" }
@@ -464,8 +506,8 @@ function tokenHTML(pi, i) {
   const gi = P.goldSet[pi].get(i);
   if (gi != null) { cls.push("gd"); if (P.gold[gi].l === "core") cls.push("core") }
   const gd = gi != null && P.gold[gi];
-  if (gd && gd.d && i === gd.e) extra = `<sup class="gyb ${GYC[gd.d]}" title="${GY[gd.d]}">${gd.d === "+" ? "＝" : "⇄"}</sup>` + extra;
-  return `<span class="${cls.join(" ")}" data-p="${pi}" data-i="${i}">${esc(t)}</span>${extra}`;
+  if (gd && i === gd.e) extra = `<span class="glab" data-g="${gd.c[0]}">${esc(CATN[gd.c[0]])}${gd.d ? (gd.d === "+" ? " ＝" : " ⇄") : ""}${gd.l === "core" ? " ★" : ""}</span>` + extra;
+  return `<span class="${cls.join(" ")}" data-p="${pi}" data-i="${i}"${gd ? ` data-g="${gd.c[0]}"` : ""}>${esc(t)}</span>${extra}`;
 }
 function renderSheet() {
   $("#q-code").textContent = P.code;
@@ -509,9 +551,15 @@ function paint() {
   box.querySelectorAll(".gap").forEach(el => {
     const p = el.dataset.p, g = +el.dataset.g, a = S.marks.get(key(p, g - 1)), b = S.marks.get(key(p, g));
     if (a && a === b) el.dataset.cat = a; else delete el.dataset.cat;
+    const ga = P.goldSet[p].get(g - 1), gb = P.goldSet[p].get(g);
+    if (ga != null && ga === gb) { el.dataset.g = P.gold[ga].c[0]; el.classList.toggle("core", P.gold[ga].l === "core") } else delete el.dataset.g;
   });
+  box.querySelectorAll(".w.rs").forEach(el => el.classList.remove("rs"));
+  if (rangeStart) box.querySelector(`.w[data-p="${rangeStart.p}"][data-i="${rangeStart.i}"]`)?.classList.add("rs");
   box.classList.toggle("locked", S.submitted);
-  box.classList.toggle("gold-on", S.gold);
+  const view = S.submitted ? (S.view || "mine") : "mine";
+  box.classList.toggle("v-teacher", view === "teacher"); box.classList.toggle("v-both", view === "both");
+  box.classList.toggle("gold-on", view !== "mine");
   renderMarks();
 }
 function groups() {
@@ -575,15 +623,89 @@ function applyAt(el) {
   if (painting === "erase") { S.marks.delete(k); S.dirs.delete(k) } else S.marks.set(k, painting);
   paint();
 }
+function tapWord(el) {
+  const p = +el.dataset.p, i = +el.dataset.i;
+  if (rangeMode) {
+    if (!rangeStart || rangeStart.p !== p) { rangeStart = { p, i }; renderPens(); paint(); return }
+    const a = Math.min(rangeStart.i, i), b = Math.max(rangeStart.i, i); rangeStart = null;
+    if (b - a <= 60) for (let j = a; j <= b; j++) {
+      if (!$("#passage").querySelector(`.w[data-p="${p}"][data-i="${j}"]`)) continue;
+      const k = key(p, j); if (pen === "erase") { S.marks.delete(k); S.dirs.delete(k) } else S.marks.set(k, pen);
+    }
+    renderPens(); paint(); return;
+  }
+  const k = key(p, i);
+  painting = (pen === "erase" || S.marks.get(k) === pen) ? "erase" : pen; applyAt(el); painting = null;
+}
+// 끌어서 칠하기: 시작 단어부터 지금 손가락·마우스가 있는 단어까지 한 번에 칠한다
+let drag = null, dragUsed = false;
+function dragBegin(el) {
+  const p = +el.dataset.p, i = +el.dataset.i;
+  drag = { p, i, snap: new Map(S.marks), sdirs: new Map(S.dirs), erase: pen === "erase" || S.marks.get(key(p, i)) === pen };
+  dragTo(i);
+}
+function dragTo(j) {
+  if (!drag) return;
+  S.marks = new Map(drag.snap); S.dirs = new Map(drag.sdirs);
+  const a = Math.min(drag.i, j), b = Math.max(drag.i, j);
+  if (b - a <= 80) for (let x = a; x <= b; x++) {
+    if (!$("#passage").querySelector(`.w[data-p="${drag.p}"][data-i="${x}"]`)) continue;
+    const k = key(drag.p, x); if (drag.erase) { S.marks.delete(k); S.dirs.delete(k) } else S.marks.set(k, pen);
+  }
+  paint();
+}
+function wordAt(x, y) { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest("#passage .w") : null }
+// 마우스: 누른 채 끌기
+let touch0 = null;
 $("#passage").addEventListener("pointerdown", e => {
   if (S.submitted) return;
   const el = e.target.closest(".w"); if (!el) return;
+  if (e.pointerType === "touch") { touch0 = { el, x: e.clientX, y: e.clientY }; return }   // 손가락은 아래 터치 처리로
   e.preventDefault();
-  const k = key(el.dataset.p, el.dataset.i);
-  painting = (pen === "erase" || S.marks.get(k) === pen) ? "erase" : pen;
-  applyAt(el);
+  if (rangeMode) { tapWord(el); return }
+  dragBegin(el);
 });
-$("#passage").addEventListener("pointerover", e => { if (painting && e.buttons) applyAt(e.target.closest(".w")) });
+$("#passage").addEventListener("pointerover", e => {
+  if (!drag || e.pointerType === "touch" || !e.buttons) return;
+  const el = e.target.closest(".w"); if (el && +el.dataset.p === drag.p) dragTo(+el.dataset.i);
+});
+window.addEventListener("pointerup", e => { if (e.pointerType !== "touch") drag = null });
+// 손가락: 톡 = 한 단어, 꾹 누른 뒤 끌기 = 한 번에 칠하기, 그냥 밀기 = 스크롤
+let lp = null;
+$("#passage").addEventListener("touchstart", e => {
+  if (S.submitted || e.touches.length > 1) { lp = null; return }
+  const el = e.target.closest(".w"); if (!el) return;
+  const t = e.touches[0];
+  lp = { el, x: t.clientX, y: t.clientY, active: false };
+  lp.timer = setTimeout(() => {
+    if (!lp) return;
+    lp.active = true; dragUsed = true; rangeStart = null; store.set("sr-dragged", true);
+    if (navigator.vibrate) try { navigator.vibrate(12) } catch {}
+    dragBegin(lp.el);
+  }, 280);
+}, { passive: true });
+$("#passage").addEventListener("touchmove", e => {
+  if (!lp) return;
+  const t = e.touches[0];
+  if (!lp.active) { if (Math.hypot(t.clientX - lp.x, t.clientY - lp.y) > 10) { clearTimeout(lp.timer); lp = null } return }
+  e.preventDefault();
+  const top = ($(".pens-wrap")?.getBoundingClientRect().bottom || 0) + 30;
+  if (t.clientY > innerHeight - 50) scrollBy(0, 14); else if (t.clientY < top) scrollBy(0, -14);   // 화면 끝에서는 저절로 스크롤
+  const el = wordAt(t.clientX, t.clientY);
+  if (el && +el.dataset.p === drag?.p) dragTo(+el.dataset.i);
+}, { passive: false });
+function touchDone() { if (!lp) return; clearTimeout(lp.timer); const was = lp.active; lp = null; drag = null; if (was) { renderPens(); setTimeout(() => { dragUsed = false }, 400) } }
+$("#passage").addEventListener("touchend", touchDone);
+$("#passage").addEventListener("touchcancel", touchDone);
+$("#passage").addEventListener("contextmenu", e => { if (e.target.closest(".w")) e.preventDefault() });
+$("#passage").addEventListener("pointerup", e => {
+  if (e.pointerType !== "touch" || !touch0) return;
+  const t = touch0; touch0 = null;
+  if (S.submitted || dragUsed || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
+  tapWord(t.el);
+});
+$("#passage").addEventListener("pointercancel", () => { touch0 = null });
+
 window.addEventListener("pointerup", () => { painting = null });
 
 $("#questions").addEventListener("change", e => {
@@ -678,7 +800,7 @@ function renderFeedback() {
     }
     if (r.state === "part") body += `<p class="sub">내가 고른 분류: ${r.over.map(m => CATN[m.cat]).join(", ")} → 이 자리는 <b>${r.g.c.map(c => CATN[c]).join(" / ")}</b>에 더 가까워요.</p>`;
     body += shown ? `<p>${esc(r.g.w)}</p>` : `<p class="sub">힌트: ${esc(whereOf(r.g))}에서 '${esc(CATN[r.g.c[0]])}' 시그널을 찾아보세요.</p><button type="button" class="linkbtn" data-reveal="${id}">찾아봤어요, 설명 보기</button>`;
-    return `<li><div class="lead"><span class="state ${r.state}">${lab}</span><span class="ph">${shown ? esc(r.g.ph) : "?"}</span><span class="sub">${r.g.c.map(c => CATN[c]).join(" / ")}</span>${shown && r.g.d ? `<span class="gy ${GYC[r.g.d]}">${GY[r.g.d]}</span>` : ""}${qtag}</div>${body}</li>`;
+    return `<li><div class="lead"><span class="state ${r.state}">${lab}</span><span class="ph"${shown ? ` data-cat="${r.g.c[0]}"` : ""}>${shown ? esc(r.g.ph) : "?"}</span><span class="sub">${r.g.c.map(c => CATN[c]).join(" / ")}</span>${shown && r.g.d ? `<span class="gy ${GYC[r.g.d]}">${GY[r.g.d]}</span>` : ""}${qtag}</div>${body}</li>`;
   };
   const fb = $("#feedback");
   fb.hidden = false;
@@ -687,7 +809,7 @@ function renderFeedback() {
     <div class="fgrid">
       <section class="panel"><h4>핵심 시그널 점검</h4><p class="score">핵심 시그널 ${core.length}개 중 ${coreHit}개 잡음 · 내가 칠한 곳 ${gs.length}개${dline}</p><ul class="sig">${core.map(sigItem).join("")}</ul></section>
       <section class="panel"><h4>보조 시그널</h4><ul class="sig">${minor.map(sigItem).join("") || '<li class="sub">보조 시그널이 없어요.</li>'}</ul>
-        ${extras.length ? `<h4 style="margin-top:8px">그 밖에 칠한 곳</h4><ul class="sig">${extras.map(m => `<li><div class="lead"><span class="state extra">참고</span><span class="ph">${esc(m.text)}</span><span class="sub">${esc(CATN[m.cat])}</span>${m.d ? `<span class="gy ${GYC[m.d]}">${GY[m.d]}</span>` : ""}</div><p class="sub">틀린 표시는 아니지만 이 문제의 답을 정하는 자리는 아니에요. 형광펜은 방향이 바뀌는 곳에 아껴 쓰세요.</p></li>`).join("")}</ul>` : ""}
+        ${extras.length ? `<h4 style="margin-top:8px">그 밖에 칠한 곳</h4><ul class="sig">${extras.map(m => `<li><div class="lead"><span class="state extra">참고</span><span class="ph" data-cat="${m.cat}">${esc(m.text)}</span><span class="sub">${esc(CATN[m.cat])}</span>${m.d ? `<span class="gy ${GYC[m.d]}">${GY[m.d]}</span>` : ""}</div><p class="sub">틀린 표시는 아니지만 이 문제의 답을 정하는 자리는 아니에요. 형광펜은 방향이 바뀌는 곳에 아껴 쓰세요.</p></li>`).join("")}</ul>` : ""}
       </section>
     </div>
     <section class="panel" id="coach" hidden>
@@ -705,7 +827,7 @@ function renderFeedback() {
       <div class="row"><button type="button" class="btn ghost" id="gpt-save">답 저장</button><span class="small" id="gpt-save-note"></span></div>
     </section>
     <div class="row">
-      <button type="button" class="btn ghost" id="gold-btn">${S.gold ? "선생님 시그널 숨기기" : "지문에 선생님 시그널 겹쳐 보기"}</button>
+      <button type="button" class="btn ghost" id="gold-btn">지문에서 선생님 시그널과 비교하기</button>
       <button type="button" class="btn ghost" id="retry-btn">이 문항 다시 풀기</button>
       <button type="button" class="btn" id="next-btn">다음 문항</button>
     </div>
@@ -717,7 +839,7 @@ function renderFeedbackIfAny() { if (S?.submitted) renderFeedback() }
 $("#feedback").addEventListener("click", e => {
   const r = e.target.closest("[data-reveal]");
   if (r) { S.revealed.add(+r.dataset.reveal); renderFeedback(); return }
-  if (e.target.id === "gold-btn") { S.gold = !S.gold; paint(); e.target.textContent = S.gold ? "선생님 시그널 숨기기" : "지문에 선생님 시그널 겹쳐 보기"; return }
+  if (e.target.id === "gold-btn") { S.view = "both"; renderPens(); paint(); $("#sheet").scrollIntoView({ block: "start" }); return }
   if (e.target.id === "retry-btn") { coachCtl?.abort(); load(); return }
   if (e.target.id === "next-btn") { coachCtl?.abort(); step(1); return }
 });
@@ -783,6 +905,37 @@ async function copyPrompt() {
   note.textContent = "자동 복사가 막혀 있어요. 아래 칸을 길게 눌러 전체 선택한 뒤 복사하세요.";
 }
 
+// ==================== 서버 연결 설정 ====================
+// 중계 서버 주소를 따옴표 안에 넣으세요.
+//   예: const SR_API = "https://signal-server-abc.vercel.app/api/records";
+// 비워 두면 예전처럼 이 기기에만 저장하고, 학생이 파일로 내보내 제출합니다.
+const SR_API = "";
+// =======================================================
+
+const SYNC = { pending: new Set(store.get("sr-pending", [])), busy: false, last: "" };
+function savePending() { store.set("sr-pending", [...SYNC.pending]) }
+function queueSync(id) { if (!SR_API || !id) return; SYNC.pending.add(id); savePending(); flushSync() }
+async function flushSync() {
+  if (!SR_API || SYNC.busy || !SYNC.pending.size) { showSaveNote(); return }
+  SYNC.busy = true; showSaveNote();
+  const ids = [...SYNC.pending].slice(0, 50);
+  const recs = ids.map(id => LOCAL.find(r => r.id === id)).filter(Boolean);
+  ids.filter(id => !LOCAL.some(r => r.id === id)).forEach(id => SYNC.pending.delete(id));
+  try {
+    if (recs.length) {
+      const r = await fetch(SR_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ records: recs }) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      (j.saved || []).forEach(id => SYNC.pending.delete(id));
+    }
+    SYNC.last = "ok";
+  } catch { SYNC.last = "fail" }
+  savePending(); SYNC.busy = false; showSaveNote();
+  if (SYNC.last === "ok" && SYNC.pending.size) flushSync();
+}
+if (SR_API && !store.get("sr-sent-old", false)) { LOCAL.forEach(r => SYNC.pending.add(r.id)); savePending(); store.set("sr-sent-old", true) }
+window.addEventListener("online", () => flushSync());
+
 // ---------- records (이 기기의 브라우저에 저장) ----------
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const meLabel = () => ME ? `${ME.cls}-${ME.no} ${ME.name}` : "";
@@ -807,14 +960,23 @@ function persist() { store.set("sr-log", LOCAL); try { return JSON.stringify(sto
 function saveAttempt(rec) {
   LOCAL.push(rec); S.logId = rec.id;
   saveState = persist() ? "local" : "nostore";
-  showSaveNote(); renderList();
+  showSaveNote(); renderList(); queueSync(rec.id);
 }
 function updateRecord(patch) {
   const r = LOCAL.find(x => x.id === S.logId); if (!r) return;
-  Object.assign(r, patch); persist();
+  Object.assign(r, patch); persist(); queueSync(r.id);
 }
 function showSaveNote() {
   const el = $("#save-note"); if (!el) return;
+  if (SR_API && S.logId) {
+    const waiting = SYNC.pending.has(S.logId);
+    el.className = "small " + (waiting ? "syncwait" : "syncok");
+    el.textContent = !waiting ? "선생님께 보냈어요. 따로 제출하지 않아도 돼요."
+      : SYNC.busy ? "선생님께 보내는 중이에요…"
+      : SYNC.last === "fail" ? "인터넷 연결이 안 돼서 이 기기에 저장해 뒀어요. 연결되면 자동으로 다시 보내요."
+      : "선생님께 보낼 준비 중이에요.";
+    return;
+  }
   el.textContent = {
     local: "이 기기에 저장했어요. 수업이 끝나면 '내 기록'에서 파일로 내보내 선생님께 제출하세요.",
     nostore: "이 브라우저는 저장을 막고 있어요. 창을 닫기 전에 '내 기록'에서 바로 파일로 내보내세요.",
@@ -823,12 +985,16 @@ function showSaveNote() {
 
 $("#submit").addEventListener("click", () => {
   if (S.submitted || !S.ans.every(a => a)) return;
-  if (!ME) { showSetup(true); $("#setup").scrollIntoView({ block: "start" }); return }
+  if (!ME) {
+    pendingSubmit = true; showSetup(true); $("#setup-msg").hidden = false;
+    $("#submit-note").textContent = "아직 제출되지 않았어요. 맨 위에 반·번호·이름을 적고 '저장하고 시작'을 누르면 바로 제출돼요.";
+    $("#setup").scrollIntoView({ block: "start" }); return;
+  }
   S.reason = $("#reason").value;
   S.submitted = true;
   $("#reason").readOnly = true;
   const rec = makeRecord();
-  renderSheet(); updateSubmit(); renderFeedback();
+  renderSheet(); updateSubmit(); renderFeedback(); renderPens();
   saveAttempt(rec);
   $("#feedback").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 });
@@ -935,7 +1101,30 @@ async function offerFile(filename, text, note) {
 }
 
 // ---------- 기록 모으기 (선생님: 주소 끝에 #teacher) ----------
-let COLLECT = [], openStudent = null, collectNote = "";
+let COLLECT = [], openStudent = null, collectNote = "", serverNote = "", serverBusy = false;
+function fromServer(r) {
+  const n = k => Number(r[k]) || 0;
+  return { ...r, ans: r.ans || [], key: r.key || [], group: r.group || "-", student: r.student || "", code: r.code || "", at: r.at || "",
+    sec: n("sec"), core_hit: n("core_hit"), core_total: n("core_total"), minor_hit: n("minor_hit"), minor_total: n("minor_total"),
+    dir_hit: n("dir_hit"), dir_total: n("dir_total"), extras: n("extras"), tr_seen: n("tr_seen"), reason: r.reason || "", coach: r.coach || "",
+    marksText: (r.marks || []).map(m => `${m.text}(${CATN[m.cat] || m.cat}${m.d ? (m.d === "+" ? " ＝" : " ⇄") : ""})`).join("; ") };
+}
+async function loadServer() {
+  const inp = $("#tkey"); const key = (inp ? inp.value : store.get("sr-tkey", "")).trim();
+  if (!key) { serverNote = "교사 키를 입력하세요."; return renderTeacher() }
+  serverBusy = true; serverNote = "불러오는 중…"; renderTeacher();
+  try {
+    const r = await fetch(SR_API, { headers: { "X-Teacher-Key": key } });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) throw new Error("교사 키가 맞지 않아요.");
+    if (!r.ok) throw new Error(j.error || "서버 오류 (" + r.status + ")");
+    store.set("sr-tkey", key);
+    let added = 0;
+    (j.records || []).forEach(x => { const rec = fromServer(x); const i = COLLECT.findIndex(c => c.id === rec.id); if (i < 0) { COLLECT.push(rec); added++ } else COLLECT[i] = rec });
+    serverNote = `서버 기록 ${j.count || 0}건을 불러왔어요 (새로 ${added}건). ${fmtTime(new Date().toISOString())} 기준`;
+  } catch (e) { serverNote = e.message.includes("fetch") ? "서버에 연결하지 못했어요. 인터넷과 서버 주소를 확인하세요." : e.message }
+  serverBusy = false; renderTeacher();
+}
 function addFiles(files) {
   const list = [...files]; if (!list.length) return;
   let added = 0, bad = 0, done = 0;
@@ -961,6 +1150,8 @@ function renderTeacher() {
   const hard = Object.entries(items).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 15);
   const groups = ["A", "B", "-"].map(g => { const rs = COLLECT.filter(r => (r.group || "-") === g); return { g, n: rs.length, ok: rs.filter(r => r.allOk).length, ch: rs.reduce((a, r) => a + r.core_hit, 0), ct: rs.reduce((a, r) => a + r.core_total, 0), dh: rs.reduce((a, r) => a + (r.dir_hit || 0), 0), dt: rs.reduce((a, r) => a + (r.dir_total || 0), 0), st: new Set(rs.map(r => r.student)).size } }).filter(x => x.n);
   v.innerHTML = `<h2>기록 모으기 <span class="sub">선생님용</span></h2>
+    ${SR_API ? `<div class="drop"><b>서버에서 바로 불러오기</b><span class="small">학생이 제출하면 기록이 MongoDB에 자동으로 쌓여요. 교사 키를 넣고 불러오기를 누르세요.</span>
+      <div class="row"><input type="password" class="tkey" id="tkey" placeholder="교사 키" autocomplete="current-password" value="${esc(store.get("sr-tkey", ""))}"><button type="button" class="btn" id="load-server" ${serverBusy ? "disabled" : ""}>${COLLECT.length ? "새로 불러오기" : "불러오기"}</button><span class="small">${esc(serverNote)}</span></div></div>` : ""}
     <div class="drop" id="drop"><b>학생이 제출한 기록 파일(.csv)을 여기에 끌어다 놓거나 골라 주세요.</b><span class="small">여러 파일을 한꺼번에 올릴 수 있어요. 같은 기록이 두 번 들어가지 않게 자동으로 걸러요. 파일은 이 화면 안에서만 읽고 어디에도 보내지 않아요.</span>
       <div class="row"><label class="btn" for="csv-in">파일 고르기</label><input type="file" id="csv-in" accept=".csv,text/csv" multiple hidden><span class="small">${esc(collectNote)}</span></div></div>
     ${COLLECT.length ? `
@@ -995,6 +1186,7 @@ $("#view-teacher").addEventListener("click", async e => {
   const tr = e.target.closest("tr[data-s]");
   if (tr) { openStudent = tr.dataset.s; renderStudentDetail(); $("#student-detail").scrollIntoView({ block: "start" }); return }
   if (e.target.id === "close-detail") { openStudent = null; $("#student-detail").innerHTML = ""; return }
+  if (e.target.id === "load-server") { loadServer(); return }
   if (e.target.id === "collect-clear") { COLLECT = []; openStudent = null; collectNote = ""; renderTeacher(); return }
   if (e.target.id === "export-all") await offerFile("시그널리더_모은기록.csv", toCSV(COLLECT), $("#export-all-note"));
 });
@@ -1006,4 +1198,9 @@ load(false);
 function checkHash() { const on = location.hash === "#teacher"; $("#tab-teacher").hidden = !on; if (on) setTab("teacher") }
 window.addEventListener("hashchange", checkHash);
 checkHash();
+if (SR_API) {
+  const chip = $("#save-chip"); if (chip) chip.textContent = "기록: 선생님께 자동 전송";
+  const li = $("#howto-submit"); if (li) li.innerHTML = "제출하면 기록이 <b>선생님께 자동으로 전송</b>돼요. 인터넷이 끊겨도 이 기기에 저장해 뒀다가 다시 보내요.";
+}
+flushSync();
 </script>
