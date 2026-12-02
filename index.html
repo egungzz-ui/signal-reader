@@ -106,6 +106,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .pens { display: flex; flex-wrap: wrap; gap: 5px }
 .pen { font-size: 13px; border: 1px solid var(--line); background: var(--page); border-radius: 6px; padding: 4px 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
 .pen i { width: 16px; height: 11px; border-radius: 2px; flex: none }
+.pen i.uli { height: 0; border-radius: 0; border-bottom: 3px solid var(--accent); margin-top: 8px }
+.w.sul, .gap.sul { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); text-decoration-skip-ink: none }
+.passage.v-teacher .sul { text-decoration: none }
+.ulph { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; text-decoration-color: var(--accent) }
 .pen[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700 }
 .pen.eraser i { background: repeating-linear-gradient(45deg, var(--line) 0 3px, transparent 3px 6px) }
 .pen-desc { font-size: 12.5px; color: var(--muted); margin: 0 }
@@ -136,20 +140,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 [data-cat=clue] { background: none; box-shadow: inset 0 -2px 0 var(--clue), inset 0 2px 0 var(--clue) }
 .pen i[data-cat=clue] { box-shadow: inset 0 0 0 2px var(--clue) }
 :root { --s-myth: #d9741c; --s-def: #5f7396; --s-turn: #d6336c; --s-cause: #2b9a4b; --s-list: #2f74d0; --s-concl: #b08a00; --s-restate: #7c4ddb; --s-emph: #0f9c91 }
-[data-g=myth] { --sc: var(--s-myth); --hg: var(--hl-myth) } [data-g=def] { --sc: var(--s-def); --hg: var(--hl-def) } [data-g=turn] { --sc: var(--s-turn); --hg: var(--hl-turn) }
-[data-g=cause] { --sc: var(--s-cause); --hg: var(--hl-cause) } [data-g=list] { --sc: var(--s-list); --hg: var(--hl-list) } [data-g=concl] { --sc: var(--s-concl); --hg: var(--hl-concl) }
-[data-g=restate] { --sc: var(--s-restate); --hg: var(--hl-restate) } [data-g=emph] { --sc: var(--s-emph); --hg: var(--hl-emph) }
-[data-g=conj] { --sc: var(--s-turn); --hg: var(--hl-turn) } [data-g=demo] { --sc: var(--s-restate); --hg: var(--hl-restate) } [data-g=pron] { --sc: var(--s-list); --hg: var(--hl-list) }
-[data-g=art] { --sc: var(--s-cause); --hg: var(--hl-cause) } [data-g=comp] { --sc: var(--s-myth); --hg: var(--hl-myth) } [data-g=lex] { --sc: var(--s-concl); --hg: var(--hl-concl) }
-[data-g=clue] { --sc: var(--clue); --hg: transparent }
+[data-tg=myth] { --sc: var(--s-myth); --hg: var(--hl-myth) } [data-tg=def] { --sc: var(--s-def); --hg: var(--hl-def) } [data-tg=turn] { --sc: var(--s-turn); --hg: var(--hl-turn) }
+[data-tg=cause] { --sc: var(--s-cause); --hg: var(--hl-cause) } [data-tg=list] { --sc: var(--s-list); --hg: var(--hl-list) } [data-tg=concl] { --sc: var(--s-concl); --hg: var(--hl-concl) }
+[data-tg=restate] { --sc: var(--s-restate); --hg: var(--hl-restate) } [data-tg=emph] { --sc: var(--s-emph); --hg: var(--hl-emph) }
+[data-tg=conj] { --sc: var(--s-turn); --hg: var(--hl-turn) } [data-tg=demo] { --sc: var(--s-restate); --hg: var(--hl-restate) } [data-tg=pron] { --sc: var(--s-list); --hg: var(--hl-list) }
+[data-tg=art] { --sc: var(--s-cause); --hg: var(--hl-cause) } [data-tg=comp] { --sc: var(--s-myth); --hg: var(--hl-myth) } [data-tg=lex] { --sc: var(--s-concl); --hg: var(--hl-concl) }
+[data-tg=clue] { --sc: var(--clue); --hg: transparent }
 .glab { display: none; font-size: 11px; font-weight: 700; color: #fff; background: var(--sc); border-radius: 4px; padding: 0 5px; margin: 0 4px 0 2px; vertical-align: 2px; white-space: nowrap; line-height: 1.55 }
 .passage.v-teacher .glab, .passage.v-both .glab { display: inline }
 .passage.v-teacher .w[data-cat], .passage.v-teacher .gap[data-cat] { background: none; box-shadow: none }
-.passage.v-teacher .w[data-g], .passage.v-teacher .gap[data-g] { background: var(--hg) }
-.passage.v-teacher .w.core[data-g], .passage.v-teacher .gap[data-g].core { box-shadow: inset 0 -2.5px 0 var(--sc) }
-.passage.v-teacher .w[data-g=clue], .passage.v-teacher .gap[data-g=clue] { box-shadow: inset 0 -2px 0 var(--clue), inset 0 2px 0 var(--clue) }
-.passage.v-both .w[data-g], .passage.v-both .gap[data-g] { box-shadow: inset 0 -3px 0 var(--sc) }
-.passage.v-both .w.core[data-g] { box-shadow: inset 0 -4px 0 var(--sc) }
+.passage.v-teacher .w[data-tg], .passage.v-teacher .gap[data-tg] { background: var(--hg) }
+.passage.v-teacher .w.core[data-tg], .passage.v-teacher .gap[data-tg].core { box-shadow: inset 0 -2.5px 0 var(--sc) }
+.passage.v-teacher .w[data-tg=clue], .passage.v-teacher .gap[data-tg=clue] { box-shadow: inset 0 -2px 0 var(--clue), inset 0 2px 0 var(--clue) }
+.passage.v-both .w[data-tg], .passage.v-both .gap[data-tg] { box-shadow: inset 0 -3px 0 var(--sc) }
+.passage.v-both .w.core[data-tg] { box-shadow: inset 0 -4px 0 var(--sc) }
 .passage { -webkit-touch-callout: none }
 .w.rs { outline: 2px dashed var(--ink); outline-offset: 1px }
 .pen.range[aria-pressed=true] { background: var(--ink); color: var(--page) }
@@ -390,7 +394,7 @@ let P = BYK[store.get("sr-item", "blank-01")] || ITEMS[0];
 if (P.t !== typeF) typeF = P.t;
 let S;
 let pen = null;
-function fresh() { return { marks: new Map(), dirs: new Map(), ans: P.qs.map(() => null), submitted: false, start: Date.now(), revealed: new Set(), gold: false, view: "mine", trOpen: new Set(), trSeen: new Set(), reason: "", logId: null } }
+function fresh() { return { marks: new Map(), dirs: new Map(), ans: P.qs.map(() => null), submitted: false, start: Date.now(), revealed: new Set(), gold: false, view: "mine", ul: new Set(), trOpen: new Set(), trSeen: new Set(), reason: "", logId: null } }
 
 // ---------- top bar ----------
 function renderMe() {
@@ -464,14 +468,15 @@ function renderPens() {
   }
   wrap.classList.remove("cmp");
   const cats = catsFor(P.t);
-  if (!cats.some(c => c.id === pen) && pen !== "erase") pen = cats[0].id;
+  if (!cats.some(c => c.id === pen) && pen !== "erase" && pen !== "ul") pen = cats[0].id;
   $("#pens").innerHTML = cats.map(c => `<button type="button" class="pen" data-pen="${c.id}" aria-pressed="${pen === c.id}"><i data-cat="${c.id}"></i>${esc(c.name)}</button>`).join("")
+    + `<button type="button" class="pen ulpen" data-pen="ul" aria-pressed="${pen === "ul"}"><i class="uli"></i>핵심 밑줄</button>`
     + `<button type="button" class="pen eraser" data-pen="erase" aria-pressed="${pen === "erase"}"><i></i>지우개</button>`
     + `<button type="button" class="pen range" id="range-btn" aria-pressed="${rangeMode}">↔ 구간</button>`;
   $("#pen-desc").classList.toggle("show", rangeMode || !store.get("sr-dragged", false));
   if (rangeMode) { $("#pen-desc").textContent = rangeStart ? "끝 단어를 누르세요. 사이가 한 번에 칠해져요." : "구간 칠하기: 시작 단어를 누르고, 끝 단어를 누르세요. (다시 누르면 한 단어씩 칠하기)"; return }
   const c = cats.find(c => c.id === pen);
-  $("#pen-desc").textContent = c ? `${c.name}: ${c.desc}  ·  톡 누르면 한 단어, 꾹 누른 채 끌면 여러 단어가 한 번에 칠해져요. 칠한 곳을 다시 누르면 지워져요.` : "칠한 단어를 눌러 지우세요.";
+  $("#pen-desc").textContent = pen === "ul" ? "핵심 밑줄: 시그널 뒤에 나오는 핵심 내용(주장·결론·답의 근거)에 밑줄을 그어요. 시그널은 형광펜, 내용은 초록 밑줄로. 톡 = 한 단어, 꾹 눌러 끌기 = 여러 단어." : c ? `${c.name}: ${c.desc}  ·  톡 누르면 한 단어, 꾹 누른 채 끌면 여러 단어가 한 번에 칠해져요. 칠한 곳을 다시 누르면 지워져요.` : "칠한 단어를 눌러 지우세요.";
 }
 $("#pens").addEventListener("click", e => {
   const v = e.target.closest("[data-view]"); if (v) { S.view = v.dataset.view; renderPens(); paint(); return }
@@ -506,8 +511,8 @@ function tokenHTML(pi, i) {
   const gi = P.goldSet[pi].get(i);
   if (gi != null) { cls.push("gd"); if (P.gold[gi].l === "core") cls.push("core") }
   const gd = gi != null && P.gold[gi];
-  if (gd && i === gd.e) extra = `<span class="glab" data-g="${gd.c[0]}">${esc(CATN[gd.c[0]])}${gd.d ? (gd.d === "+" ? " ＝" : " ⇄") : ""}${gd.l === "core" ? " ★" : ""}</span>` + extra;
-  return `<span class="${cls.join(" ")}" data-p="${pi}" data-i="${i}"${gd ? ` data-g="${gd.c[0]}"` : ""}>${esc(t)}</span>${extra}`;
+  if (gd && i === gd.e) extra = `<span class="glab" data-tg="${gd.c[0]}">${esc(CATN[gd.c[0]])}${gd.d ? (gd.d === "+" ? " ＝" : " ⇄") : ""}${gd.l === "core" ? " ★" : ""}</span>` + extra;
+  return `<span class="${cls.join(" ")}" data-p="${pi}" data-i="${i}"${gd ? ` data-tg="${gd.c[0]}"` : ""}>${esc(t)}</span>${extra}`;
 }
 function renderSheet() {
   $("#q-code").textContent = P.code;
@@ -552,10 +557,12 @@ function paint() {
     const p = el.dataset.p, g = +el.dataset.g, a = S.marks.get(key(p, g - 1)), b = S.marks.get(key(p, g));
     if (a && a === b) el.dataset.cat = a; else delete el.dataset.cat;
     const ga = P.goldSet[p].get(g - 1), gb = P.goldSet[p].get(g);
-    if (ga != null && ga === gb) { el.dataset.g = P.gold[ga].c[0]; el.classList.toggle("core", P.gold[ga].l === "core") } else delete el.dataset.g;
+    if (ga != null && ga === gb) { el.dataset.tg = P.gold[ga].c[0]; el.classList.toggle("core", P.gold[ga].l === "core") } else { delete el.dataset.tg; el.classList.remove("core") }
   });
   box.querySelectorAll(".w.rs").forEach(el => el.classList.remove("rs"));
   if (rangeStart) box.querySelector(`.w[data-p="${rangeStart.p}"][data-i="${rangeStart.i}"]`)?.classList.add("rs");
+  box.querySelectorAll(".w").forEach(el => el.classList.toggle("sul", S.ul.has(key(el.dataset.p, el.dataset.i))));
+  box.querySelectorAll(".gap").forEach(el => el.classList.toggle("sul", S.ul.has(key(el.dataset.p, +el.dataset.g - 1)) && S.ul.has(key(el.dataset.p, el.dataset.g))));
   box.classList.toggle("locked", S.submitted);
   const view = S.submitted ? (S.view || "mine") : "mine";
   box.classList.toggle("v-teacher", view === "teacher"); box.classList.toggle("v-both", view === "both");
@@ -577,11 +584,24 @@ function groups() {
   out.forEach(g => { g.text = g.idx.map(i => P.parts[g.p].toks[i]).join(" ").replace(/[,;:.]$/, ""); g.d = DIRCATS.has(g.cat) ? (S.dirs.get(key(g.p, g.idx[0])) || "") : "" });
   return out;
 }
+function ulGroups() {
+  const out = [];
+  P.parts.forEach((pt, pi) => {
+    let cur = null;
+    pt.toks.forEach((t, i) => {
+      if (S.ul.has(key(pi, i))) { if (cur && cur.idx.at(-1) === i - 1) cur.idx.push(i); else { cur = { p: pi, idx: [i] }; out.push(cur) } } else cur = null;
+    });
+  });
+  out.forEach(u => { u.text = u.idx.map(i => P.parts[u.p].toks[i]).join(" ") });
+  return out;
+}
 function renderMarks() {
   const gs = groups();
   $("#marks").innerHTML = gs.length
     ? gs.map(g => `<li><span class="ph" data-cat="${g.cat}">${esc(g.text)}</span><span class="tag">${esc(CATN[g.cat])}</span>${DIRCATS.has(g.cat) ? `<button type="button" class="dirbtn ${GYC[g.d] || ""}" data-dir="${g.p}:${g.idx[0]}" ${S.submitted ? "disabled" : ""} aria-label="결 표시 바꾸기">${g.d ? GY[g.d] : "결?"}</button>` : ""}</li>`).join("")
     : `<li class="small" style="border:0;padding:0">아직 칠한 시그널이 없어요. 위 형광펜으로 먼저 칠해 보세요.</li>`;
+  const us = ulGroups();
+  if (us.length) $("#marks").innerHTML += us.map(u => `<li><span class="ph ulph">${esc(u.text)}</span><span class="tag">핵심 밑줄</span></li>`).join("");
 }
 
 $("#marks").addEventListener("click", e => {
@@ -617,10 +637,14 @@ $("#trall").addEventListener("click", () => {
 
 // painting with pointer (tap or drag)
 let painting = null;
+function setTok(k, erase) {
+  if (pen === "ul") { if (erase) S.ul.delete(k); else S.ul.add(k); return }
+  if (erase) { S.marks.delete(k); S.dirs.delete(k); if (pen === "erase") S.ul.delete(k) } else S.marks.set(k, pen);
+}
+function isOn(k) { return pen === "ul" ? S.ul.has(k) : S.marks.get(k) === pen }
 function applyAt(el) {
   if (!el || !el.classList.contains("w")) return;
-  const k = key(el.dataset.p, el.dataset.i);
-  if (painting === "erase") { S.marks.delete(k); S.dirs.delete(k) } else S.marks.set(k, painting);
+  setTok(key(el.dataset.p, el.dataset.i), painting === "erase");
   paint();
 }
 function tapWord(el) {
@@ -630,27 +654,27 @@ function tapWord(el) {
     const a = Math.min(rangeStart.i, i), b = Math.max(rangeStart.i, i); rangeStart = null;
     if (b - a <= 60) for (let j = a; j <= b; j++) {
       if (!$("#passage").querySelector(`.w[data-p="${p}"][data-i="${j}"]`)) continue;
-      const k = key(p, j); if (pen === "erase") { S.marks.delete(k); S.dirs.delete(k) } else S.marks.set(k, pen);
+      setTok(key(p, j), pen === "erase");
     }
     renderPens(); paint(); return;
   }
   const k = key(p, i);
-  painting = (pen === "erase" || S.marks.get(k) === pen) ? "erase" : pen; applyAt(el); painting = null;
+  painting = (pen === "erase" || isOn(k)) ? "erase" : pen; applyAt(el); painting = null;
 }
 // 끌어서 칠하기: 시작 단어부터 지금 손가락·마우스가 있는 단어까지 한 번에 칠한다
 let drag = null, dragUsed = false;
 function dragBegin(el) {
   const p = +el.dataset.p, i = +el.dataset.i;
-  drag = { p, i, snap: new Map(S.marks), sdirs: new Map(S.dirs), erase: pen === "erase" || S.marks.get(key(p, i)) === pen };
+  drag = { p, i, snap: new Map(S.marks), sdirs: new Map(S.dirs), sul: new Set(S.ul), erase: pen === "erase" || isOn(key(p, i)) };
   dragTo(i);
 }
 function dragTo(j) {
   if (!drag) return;
-  S.marks = new Map(drag.snap); S.dirs = new Map(drag.sdirs);
+  S.marks = new Map(drag.snap); S.dirs = new Map(drag.sdirs); S.ul = new Set(drag.sul);
   const a = Math.min(drag.i, j), b = Math.max(drag.i, j);
   if (b - a <= 80) for (let x = a; x <= b; x++) {
     if (!$("#passage").querySelector(`.w[data-p="${drag.p}"][data-i="${x}"]`)) continue;
-    const k = key(drag.p, x); if (drag.erase) { S.marks.delete(k); S.dirs.delete(k) } else S.marks.set(k, pen);
+    setTok(key(drag.p, x), drag.erase);
   }
   paint();
 }
@@ -694,7 +718,7 @@ $("#passage").addEventListener("touchmove", e => {
   const el = wordAt(t.clientX, t.clientY);
   if (el && +el.dataset.p === drag?.p) dragTo(+el.dataset.i);
 }, { passive: false });
-function touchDone() { if (!lp) return; clearTimeout(lp.timer); const was = lp.active; lp = null; drag = null; if (was) { renderPens(); setTimeout(() => { dragUsed = false }, 400) } }
+function touchDone() { if (!lp) return; clearTimeout(lp.timer); const was = lp.active; lp = null; drag = null; if (was) { renderPens(); setTimeout(() => { dragUsed = false }, 300) } }
 $("#passage").addEventListener("touchend", touchDone);
 $("#passage").addEventListener("touchcancel", touchDone);
 $("#passage").addEventListener("contextmenu", e => { if (e.target.closest(".w")) e.preventDefault() });
@@ -812,6 +836,7 @@ function renderFeedback() {
         ${extras.length ? `<h4 style="margin-top:8px">그 밖에 칠한 곳</h4><ul class="sig">${extras.map(m => `<li><div class="lead"><span class="state extra">참고</span><span class="ph" data-cat="${m.cat}">${esc(m.text)}</span><span class="sub">${esc(CATN[m.cat])}</span>${m.d ? `<span class="gy ${GYC[m.d]}">${GY[m.d]}</span>` : ""}</div><p class="sub">틀린 표시는 아니지만 이 문제의 답을 정하는 자리는 아니에요. 형광펜은 방향이 바뀌는 곳에 아껴 쓰세요.</p></li>`).join("")}</ul>` : ""}
       </section>
     </div>
+    ${ulGroups().length ? `<section class="panel"><h4>내가 핵심 밑줄 친 내용</h4><ul class="sig">${ulGroups().map(u => `<li><div class="lead"><span class="ph ulph">${esc(u.text)}</span></div></li>`).join("")}</ul><p class="sub">위 정답 해설과 비교해 보세요. 해설이 말하는 핵심 주장과 같은 곳에 밑줄을 그었나요? 시그널 바로 뒤에 오는 내용이 맞나요?</p></section>` : `<section class="panel"><h4>핵심 밑줄</h4><p class="sub">이번에는 밑줄을 긋지 않았어요. 다음에는 시그널 뒤에 나오는 핵심 내용에 <b>핵심 밑줄</b> 펜으로 표시해 보세요.</p></section>`}
     <section class="panel" id="coach" hidden>
       <h4>GPT 코치: 내 근거 점검</h4>
       <ol class="steps">
@@ -876,6 +901,8 @@ function coachPrompt() {
   out.push(`[교사 정답 해설] ${P.qs.map((q, qi) => (P.qs.length > 1 ? (qi === 0 ? "41번: " : "42번: ") : "") + q.why).join(" ")}`);
   out.push(`[교사 시그널과 학생 표시 비교]\n${lines}`);
   out.push(`[학생이 추가로 표시한 곳] ${extras.map(m => `"${m.text}"(${CATN[m.cat]}${m.d ? ", " + (m.d === "+" ? "결일치" : "결바꿈") : ""})`).join(", ") || "없음"}`);
+  { const us = ulGroups(); out.push(`[학생이 핵심 밑줄 친 내용(시그널 뒤의 중요한 내용이라고 본 곳)] ${us.map(u => `"${u.text}"`).join(", ") || "없음"}`);
+    if (us.length) out.push(`[핵심 밑줄 점검 요청] 학생이 핵심 밑줄 친 내용이 교사 정답 해설의 핵심 주장과 같은 곳인지 한 문장으로 짚어 주세요.`); }
   out.push(`[학생이 고른 답] ${P.qs.map((q, qi) => (P.qs.length > 1 ? (qi === 0 ? "41번 " : "42번 ") : "") + NUM[S.ans[qi]] + " " + q.opts[S.ans[qi] - 1]).join(" / ")}`);
   if (trapLines) out.push(`[이 오답의 함정에 대한 교사 설명] ${trapLines}`);
   out.push(`[학생이 쓴 근거] ${S.reason.trim()}`);
@@ -909,7 +936,7 @@ async function copyPrompt() {
 // 중계 서버 주소를 따옴표 안에 넣으세요.
 //   예: const SR_API = "https://signal-server-abc.vercel.app/api/records";
 // 비워 두면 예전처럼 이 기기에만 저장하고, 학생이 파일로 내보내 제출합니다.
-const SR_API = "";
+const SR_API = "https://signal-server-xi.vercel.app/api/records";
 // =======================================================
 
 const SYNC = { pending: new Set(store.get("sr-pending", [])), busy: false, last: "" };
@@ -951,7 +978,7 @@ function makeRecord() {
     core_hit: res.filter(r => r.g.l === "core" && r.state !== "miss").length, core_total: res.filter(r => r.g.l === "core").length,
     minor_hit: res.filter(r => r.g.l === "minor" && r.state !== "miss").length, minor_total: res.filter(r => r.g.l === "minor").length,
     dir_hit: res.filter(r => r.dstate === "ok").length, dir_total: res.filter(r => r.dstate).length,
-    marks: gs.map(m => ({ p: m.p, text: m.text, cat: m.cat, d: m.d })), extras: extras.length,
+    marks: gs.map(m => ({ p: m.p, text: m.text, cat: m.cat, d: m.d })), extras: extras.length, ul: ulGroups().map(u => u.text),
     reason: S.reason.trim(), tr_seen: S.trSeen.size, coach_on: coachAllowed(), gpt_copied: false, coach: "",
   };
 }
@@ -1051,7 +1078,7 @@ function toCSV(rows) {
   const cell = v => { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s };
   const lines = rows.map(r => [r.id, r.student, r.group, r.at, r.code, TNAME[r.t] || r.t, (r.ans || []).join("/"), (r.key || []).join("/"), r.allOk ? "O" : "X",
     r.core_hit, r.core_total, r.minor_hit, r.minor_total, r.extras, r.sec, r.tr_seen, r.dir_hit ?? 0, r.dir_total ?? 0,
-    (r.marks && r.marks.length ? r.marks.map(m => `${m.text}(${CATN[m.cat] || m.cat}${m.d ? (m.d === "+" ? " ＝" : " ⇄") : ""})`).join("; ") : (r.marksText || "")), r.reason, r.coach_on === false ? "없음" : "있음", r.gpt_copied ? "O" : "", r.coach].map(cell).join(","));
+    [(r.marks && r.marks.length ? r.marks.map(m => `${m.text}(${CATN[m.cat] || m.cat}${m.d ? (m.d === "+" ? " ＝" : " ⇄") : ""})`).join("; ") : (r.marksText || "")), ...(r.ul || []).map(u => `핵심밑줄[${u}]`)].filter(Boolean).join("; "), r.reason, r.coach_on === false ? "없음" : "있음", r.gpt_copied ? "O" : "", r.coach].map(cell).join(","));
   return "﻿" + [COLS.join(","), ...lines].join("\r\n");
 }
 function parseCSV(text) {
@@ -1107,7 +1134,7 @@ function fromServer(r) {
   return { ...r, ans: r.ans || [], key: r.key || [], group: r.group || "-", student: r.student || "", code: r.code || "", at: r.at || "",
     sec: n("sec"), core_hit: n("core_hit"), core_total: n("core_total"), minor_hit: n("minor_hit"), minor_total: n("minor_total"),
     dir_hit: n("dir_hit"), dir_total: n("dir_total"), extras: n("extras"), tr_seen: n("tr_seen"), reason: r.reason || "", coach: r.coach || "",
-    marksText: (r.marks || []).map(m => `${m.text}(${CATN[m.cat] || m.cat}${m.d ? (m.d === "+" ? " ＝" : " ⇄") : ""})`).join("; ") };
+    marksText: [...(r.marks || []).map(m => `${m.text}(${CATN[m.cat] || m.cat}${m.d ? (m.d === "+" ? " ＝" : " ⇄") : ""})`), ...(r.ul || []).map(u => `핵심밑줄[${u}]`)].join("; ") };
 }
 async function loadServer() {
   const inp = $("#tkey"); const key = (inp ? inp.value : store.get("sr-tkey", "")).trim();
